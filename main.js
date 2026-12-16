@@ -55,7 +55,10 @@
   questions.forEach(button => {
     setAnswer(button, false);
     button.addEventListener('click', () => {
-      setAnswer(button, button.getAttribute('aria-expanded') !== 'true');
+      const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+      questions.forEach(question => {
+        setAnswer(question, question === button && shouldOpen);
+      });
     });
   });
 })();
